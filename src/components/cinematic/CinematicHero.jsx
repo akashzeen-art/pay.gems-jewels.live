@@ -80,7 +80,7 @@ export default function CinematicHero() {
       className="cin-hero"
       eyebrow="Gems & Jewels"
       title="Sacred Energy, Delivered"
-      subtitle="Authentic Rudraksha, natural Jyotish gemstones, yantras, idols and pujas — sourced and energised with care."
+      subtitle="Authentic Rudraksha, natural Jyotish gemstones, yantras and idols — sourced and energised with care."
       primary={{ to: CINEMATIC_ROUTES.rudraksha, label: 'Explore Collection' }}
       secondary={{ to: CINEMATIC_ROUTES.gemstones, label: 'View Gemstones' }}
       align="center"

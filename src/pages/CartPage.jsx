@@ -1,15 +1,18 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   energyAddOnForChoice,
   energyOptionLabelForChoice,
   useCart,
 } from '../context/CartContext'
+import { useAuth } from '../context/AuthContext'
 import { getProductThumb } from '../data/productThumb'
 import { OPEN_BOX_DELIVERY_TEXT, showsOpenBoxDelivery } from '../data/openBoxDelivery'
 import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas'
 import ShippingDetailsModal from '../components/ShippingDetailsModal'
 import BuyNowModal from '../components/BuyNowModal'
+import AuthRequiredModal from '../components/AuthRequiredModal'
+import CheckoutPolicyLinks from '../components/CheckoutPolicyLinks'
 import ShareProduct from '../components/ShareProduct'
 import { onBrandLogoFallback } from '../data/brand'
 
@@ -40,12 +43,28 @@ export default function CartPage() {
     count,
     subtotal,
   } = useCart()
+  const { isLoggedIn, user } = useAuth()
+  const [authOpen, setAuthOpen] = useState(false)
   const [shippingOpen, setShippingOpen] = useState(false)
   const [payOpen, setPayOpen] = useState(false)
   const [shipping, setShipping] = useState(null)
   const [savedOrderAmount, setSavedOrderAmount] = useState(0)
   const [savedOrderLabel, setSavedOrderLabel] = useState('')
   const [clearAfterClose, setClearAfterClose] = useState(false)
+
+  const startCheckout = useCallback(() => {
+    if (!(subtotal > 0)) return
+    if (!isLoggedIn) {
+      setAuthOpen(true)
+      return
+    }
+    setShippingOpen(true)
+  }, [isLoggedIn, subtotal])
+
+  const onAuthSuccess = useCallback(() => {
+    setAuthOpen(false)
+    if (subtotal > 0) setShippingOpen(true)
+  }, [subtotal])
 
   const orderLabel = items.length === 1
     ? items[0].name
@@ -228,15 +247,20 @@ export default function CartPage() {
                       Subtotal: ₹{subtotal.toLocaleString('en-IN')}
                     </p>
                   ) : null}
-                  <p className="pd-cart-summary-note">Enter shipping details to place your order</p>
+                  <p className="pd-cart-summary-note">
+                    {isLoggedIn
+                      ? 'Enter shipping details to place your order'
+                      : 'Sign in to your account to proceed with checkout'}
+                  </p>
                   <button
                     type="button"
                     className={`pd-btn pd-btn-solid${!(subtotal > 0) ? ' is-disabled' : ''}`}
                     disabled={!(subtotal > 0)}
-                    onClick={() => setShippingOpen(true)}
+                    onClick={startCheckout}
                   >
-                    Proceed to Checkout
+                    {isLoggedIn ? 'Proceed to Checkout' : 'Sign in to Checkout'}
                   </button>
+                  <CheckoutPolicyLinks className="pd-cart-policy" />
                   <Link to="/" className="pd-link-btn">Continue Shopping</Link>
                 </div>
               ) : null}
@@ -244,6 +268,15 @@ export default function CartPage() {
           )
         })}
       </div>
+
+      <AuthRequiredModal
+        open={authOpen}
+        title="Sign in to checkout"
+        subtitle="Create an account or sign in with your mobile number before placing an order."
+        accountReturnTo="/cart"
+        onClose={() => setAuthOpen(false)}
+        onSuccess={onAuthSuccess}
+      />
 
       <ShippingDetailsModal
         open={shippingOpen}
@@ -261,7 +294,7 @@ export default function CartPage() {
         open={payOpen}
         productName={orderLabel}
         productAmount={payAmount}
-        initialMobile={shipping?.mobile || ''}
+        initialMobile={shipping?.mobile || user?.mobile || ''}
         shipping={shipping}
         onClose={closePayModal}
         onComplete={(order) => {

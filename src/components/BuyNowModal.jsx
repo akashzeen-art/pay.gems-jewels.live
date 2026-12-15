@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import CheckoutPolicyLinks from './CheckoutPolicyLinks'
 
 function normalizeMobile(value = '') {
   return String(value).replace(/\D/g, '').slice(0, 10)
@@ -198,6 +199,8 @@ export default function BuyNowModal({
             </div>
 
             {error ? <p className="bn-error">{error}</p> : null}
+
+            <CheckoutPolicyLinks preface="By confirming your order, you agree to our" />
 
             <button
               type="submit"

@@ -22,7 +22,7 @@ import { getYantraFixedPrice } from '../data/yantraFixedPrices'
 import { getGemstoneFixedPrice } from '../data/gemstoneFixedPrices'
 
 const MAIN_NAV = {
-  1: { label: 'Pujas', to: '/pujas' },
+  1: { label: 'Home', to: '/' },
   2: { label: 'Gemstones', to: '/p/natural-jyotish-gemstones' },
   3: { label: 'Rudraksha', to: '/rudraksha' },
   4: { label: 'Yantras', to: '/yantra' },
@@ -41,7 +41,7 @@ function firstLevelNav(d = {}) {
   if (slug.includes('idol') || slug.includes('god-and-goddess') || /idol|goddess|gods/i.test(name)) {
     return { label: 'Idols', to: '/idols' }
   }
-  if (slug.includes('puja') || /puja/i.test(name)) return { label: 'Pujas', to: '/pujas' }
+  if (slug.includes('puja') || /puja/i.test(name)) return { label: 'Home', to: '/' }
   if (name) {
     const fallback = MAIN_NAV[Number(d.mainprodtype)]
     return { label: name, to: fallback?.to || `/${String(d.first_level_slug || '').replace(/^\//, '')}` }

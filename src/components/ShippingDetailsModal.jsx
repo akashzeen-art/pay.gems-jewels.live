@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { lookupPincode } from '../api/pincodeLookup'
 import { readShippingAddress, saveShippingAddress } from '../data/shippingAddress'
+import CheckoutPolicyLinks from './CheckoutPolicyLinks'
 
 function normalizeMobile(value = '') {
   return String(value).replace(/\D/g, '').slice(0, 10)
@@ -257,6 +258,8 @@ export default function ShippingDetailsModal({
           </label>
 
           {error ? <p className="bn-error">{error}</p> : null}
+
+          <CheckoutPolicyLinks />
 
           <button type="submit" className="pd-btn pd-btn-solid bn-submit" disabled={submitting}>
             Continue to payment

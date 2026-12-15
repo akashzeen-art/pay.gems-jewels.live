@@ -27,7 +27,6 @@ const worldPin = (el, { end = '+=36%', pinSpacing = true } = {}) => ({
 /* The yantra drifts to the left side on desktop; on phones it stays centred above the copy. */
 const isPhone = () => window.matchMedia('(max-width: 640px)').matches
 const yantraDrift = () => (isPhone() ? 0 : '-28vw')
-const thaliDrift = () => (isPhone() ? 0 : '28vw')
 
 /* ── Particles (shared floating dots used by every world) ── */
 function Particles({ count = 20, className = '' }) {
@@ -43,7 +42,6 @@ function Particles({ count = 20, className = '' }) {
 /* Stats data for gateway */
 const GATEWAY_STATS = [
   { value: '1900+', label: 'Gems sold last month' },
-  { value: '5000+', label: 'Pujas conducted every month' },
   { value: '200+',  label: 'Astrologers & Gurujis on platform' },
   { value: '20+',   label: 'Energized Rudraksha sold daily' },
   { value: '1',     label: 'Blessed Yantra sold every hour' },
@@ -437,83 +435,12 @@ function WorldIdols() {
   )
 }
 
-/* ── World 06 – Sacred Puja Experience ── */
-function WorldPuja() {
-  const ref = useRef(null)
-  const thaliRef = useRef(null)
-  const petalsRef = useRef(null)
-  const copyRef = useRef(null)
-  const smokeRef = useRef(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: worldPin(ref.current),
-      })
-
-      gsap.set(thaliRef.current, { xPercent: -50, yPercent: -50 })
-
-      tl.fromTo(thaliRef.current, { scale: 0.6, opacity: 0, y: 60 }, { scale: 1, opacity: 1, y: 0, duration: 0.35 }, 0)
-        .to(smokeRef.current, { opacity: 0.7, y: -40, duration: 0.35 }, 0.1)
-        .to(petalsRef.current, { opacity: 1, duration: 0.25 }, 0.2)
-        .to(thaliRef.current, { x: thaliDrift, y: -20, duration: 0.35, ease: 'power1.inOut' }, 0.38)
-        .to(copyRef.current, { opacity: 1, x: 0, duration: 0.3, ease: 'power2.out' }, 0.5)
-        .to({}, { duration: 0.3 }, 0.6)
-    }, ref)
-    return () => ctx.revert()
-  }, [])
-
-  return (
-    <section ref={ref} className="dc-world dc-world-puja" id="dc-puja">
-      <div className="dc-puja-bg" />
-      <Particles count={30} className="dc-puja-particles" />
-
-      {/* Incense smoke */}
-      <div ref={smokeRef} className="dc-smoke" aria-hidden="true">
-        {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="dc-smoke-strand" style={{ '--si': i }} />
-        ))}
-      </div>
-
-      {/* Floating petals */}
-      <div ref={petalsRef} className="dc-petals" aria-hidden="true">
-        {Array.from({ length: 12 }, (_, i) => (
-          <div key={i} className="dc-petal" style={{ '--pi': i }} />
-        ))}
-      </div>
-
-      {/* Puja thali */}
-      <div ref={thaliRef} className="dc-puja-display">
-        <div className="dc-puja-glow" />
-        <img src="https://gems.b-cdn.net/pujas/14_Mahamrityunjaya_Jaap.jpg" alt="Mahamrityunjaya Jaap" />
-        <div className="dc-puja-ring" />
-      </div>
-
-      {/* Diya */}
-      <div className="dc-puja-diya" aria-hidden="true">
-        <div className="dc-big-flame" />
-      </div>
-
-      {/* Copy — left side */}
-      <div ref={copyRef} className="dc-world-copy dc-copy-left">
-        <p className="dc-eyebrow">World 06 · Sacred Rituals</p>
-        <h2 className="dc-title">Celebrate<br />the <em>Sacred</em></h2>
-        <p className="dc-subtitle">
-          Experience traditional pujas and<br />meaningful spiritual rituals.
-        </p>
-        <Link to="/pujas" className="dc-btn dc-btn-gold">Explore Pujas</Link>
-      </div>
-    </section>
-  )
-}
-
-/* ── World 07 – Final Collection Universe ── */
+/* ── Final Collection Universe ── */
 const FINAL_WORLDS = [
   { label: 'Rudraksha', sub: 'Nepal & Java beads', img: 'https://gems.b-cdn.net/01-nepal-rudraksha.jpg', to: '/rudraksha', color: '#8b4513' },
   { label: 'Gemstones', sub: 'Jyotish certified', img: 'https://gems.b-cdn.net/gemstones/Purple%20Sapphire%20(Khooni%20Neelam).jpg', to: '/p/natural-jyotish-gemstones', color: '#1a6bff' },
   { label: 'Yantras', sub: 'Sacred geometry', img: 'https://gems.b-cdn.net/yantra%20outer/Golden%20Sri%20Yantra%20on%20Red%20Velvet-1.png', to: '/yantra', color: '#d4af37' },
   { label: 'Idols', sub: 'Brass & bronze', img: 'https://gems.b-cdn.net/idols/03_Silver_Idols.jpg', to: '/idols', color: '#b8860b' },
-  { label: 'Pujas', sub: 'Vedic rituals', img: 'https://gems.b-cdn.net/pujas/06_Navagraha_Shanti_Puja.jpg', to: '/pujas', color: '#ff6b35' },
 ]
 
 function WorldFinal() {
@@ -592,7 +519,6 @@ function ProgressDots() {
     { id: 'dc-gemstones', label: 'Gemstones' },
     { id: 'dc-yantra', label: 'Yantra' },
     { id: 'dc-idols', label: 'Idols' },
-    { id: 'dc-puja', label: 'Puja' },
     { id: 'dc-final', label: 'Collection' },
   ]
 
@@ -615,7 +541,6 @@ function ProgressDots() {
 /* ── Stats Section ── */
 const STATS = [
   { value: 1900, suffix: '+', label: 'Gems Sold',            sub: 'last month' },
-  { value: 5000, suffix: '+', label: 'Pujas Conducted',      sub: 'every month' },
   { value: 200,  suffix: '+', label: 'Renowned Astrologers', sub: 'Gurujis & Maharajs on platform' },
   { value: 20,   suffix: '+', label: 'Energized Rudraksha',  sub: 'sold every day' },
   { value: 1,    suffix: '',  label: 'Blessed Yantra',       sub: 'sold every hour' },
@@ -689,7 +614,6 @@ export default function DivineCinema() {
       <WorldGemstones />
       <WorldYantra />
       <WorldIdols />
-      <WorldPuja />
       <WorldFinal />
       <StatsSection />
     </div>

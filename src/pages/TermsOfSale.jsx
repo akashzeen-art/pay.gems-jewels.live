@@ -1,4 +1,12 @@
 import { Link } from 'react-router-dom'
+import {
+  BRAND_NAME,
+  COMPANY_ADDRESS,
+  COMPANY_EMAIL,
+  COMPANY_NAME,
+  COMPANY_PHONE,
+  COMPANY_PHONE_HREF,
+} from '../data/brand'
 import '../App.css'
 
 export default function TermsOfSale() {
@@ -10,108 +18,168 @@ export default function TermsOfSale() {
             <nav aria-label="Breadcrumb">
               <ol className="rc-breadcrumb">
                 <li><Link to="/">Home</Link></li>
-                <li className="active"><span>Terms of Sale</span></li>
+                <li className="active"><span>Terms and Conditions</span></li>
               </ol>
             </nav>
-            <h1 className="rc-page-title">Terms of Sale</h1>
-            <p className="rc-page-desc">
-              These terms apply to all purchases from Gems &amp; Jewels.
-            </p>
+            <h1 className="rc-page-title">Terms and Conditions</h1>
+            <p className="rc-page-desc">Effective Date: 15 December 2026</p>
           </div>
         </div>
       </div>
 
       <section className="legal-section">
         <article className="legal-card">
-          <h2>General</h2>
           <p>
-            These terms of sale apply to all goods sold in this shop. All product names and logos
-            are trademarks of their creators. Pictures of product presentations shown on
-            Gems &amp; Jewels are sample photos. Due to the nature of these products, each item is
-            unique in its own way and therefore your actual product can vary in shape and look.
+            Welcome to {BRAND_NAME}. By accessing or using our website and purchasing products
+            from us, you agree to comply with the following Terms and Conditions. Please read
+            these terms carefully before placing an order.
           </p>
 
-          <h2>Prices and payment instructions</h2>
+          <h2>1. General</h2>
           <p>
-            All prices are displayed in Indian Rupees (INR). The checkout currency will be
-            displayed in INR unless otherwise stated at the time of payment.
+            These Terms and Conditions apply to all products sold through the {BRAND_NAME}{' '}
+            website.
           </p>
           <p>
-            After placing your order, you can make an immediate payment using a credit/debit card,
-            UPI, or other online payment methods offered at checkout. Payments by cheque, money
-            order, bank transfer, or cash must be completed within 14 days of placing your order,
-            unless other arrangements have been made.
+            All product names, trademarks and logos displayed on the website belong to their
+            respective owners.
           </p>
           <p>
-            We accept the following payment methods: Visa, Mastercard, credit/debit cards, UPI,
-            cheque, money order, bank transfer, and cash (where arranged in advance).
-          </p>
-
-          <h2>Shipping</h2>
-          <p>
-            Item(s) will be shipped immediately after receipt of funds. If an item is found to be
-            in damaged condition, you are requested to file a claim immediately on receipt of your
-            damaged package with your delivery partner or postal service; later claims may not be
-            accepted. We will only replace or refund orders if you filed such a claim promptly upon
-            receipt. We will then provide a replacement or refund and take care of further
-            insurance issues where applicable. Packages are considered lost if they haven&apos;t
-            arrived within 6 weeks after your order has been placed.
+            The product images displayed on {BRAND_NAME} are sample photographs intended for
+            reference purposes. As certain products may be unique in their design, shape and
+            appearance, the actual product delivered may vary slightly from the images displayed
+            on the website.
           </p>
 
-          <h2>Ownership</h2>
+          <h2>2. Product Information and Authenticity</h2>
           <p>
-            Gems &amp; Jewels holds ownership of any product until the time the item is fully paid
-            — for example, until a cheque is cleared by your issuing bank or a credit/debit card
-            or UPI payment has been cleared finally.
+            {BRAND_NAME} makes reasonable efforts to ensure that product descriptions, images and
+            other information displayed on the website are accurate.
+          </p>
+          <p>We guarantee the authenticity of the items sold through our website.</p>
+          <p>
+            Please note that the authenticity guarantee may become void if the product is altered,
+            modified, or if any accompanying documentation is removed, damaged or misplaced.
           </p>
 
-          <h2>Guarantee</h2>
+          <h2>3. Pricing and Payment</h2>
           <p>
-            Gems &amp; Jewels guarantees the authenticity of any item sold on our website. Please
-            note that this guarantee is void if you alter or change any presentation or item,
-            remove accompanying documentation, or misplace any of the documentation that comes
-            with it. All products are sold under the applicable laws of India.
+            All product prices are displayed in Indian Rupees (INR), unless otherwise specified at
+            the time of payment.
+          </p>
+          <p>
+            Customers can complete their payments immediately after placing an order using the
+            payment methods available at checkout.
+          </p>
+          <p>We accept the following payment methods:</p>
+          <ul className="legal-list">
+            <li>Visa and Mastercard.</li>
+            <li>Credit and Debit Cards.</li>
+            <li>UPI.</li>
+            <li>Bank Transfer.</li>
+            <li>Cheque and Money Order.</li>
+            <li>Cash payments, where arranged in advance.</li>
+          </ul>
+          <p>
+            Payments through cheque, money order, bank transfer or cash must be completed within
+            14 days of placing the order, unless otherwise agreed.
+          </p>
+          <p>
+            Orders will be processed for shipment after the payment has been received and
+            confirmed.
           </p>
 
-          <h2>Return policy</h2>
+          <h2 id="shipping">4. Shipping and Delivery</h2>
           <p>
-            Gems &amp; Jewels offers a 7-day return policy from the day of receipt for any item
-            sold by Gems &amp; Jewels, with a full refund and no questions asked. Please note that
-            all refunds exclude shipping costs.
+            Products will be shipped after successful receipt and confirmation of payment.
+          </p>
+          <p>
+            Customers are requested to inspect their packages upon delivery. If a package or
+            product is received in a damaged condition, the customer must immediately raise a
+            claim with the respective delivery partner or postal service.
+          </p>
+          <p>
+            Please refer to our{' '}
+            <Link to="/shipping-policy">Shipping Policy</Link> for further details.
           </p>
 
-          <h2>Privacy &amp; data protection</h2>
+          <h2>5. Ownership of Products</h2>
           <p>
-            Your data is secured and is not shared with anyone.
+            {BRAND_NAME} retains ownership of all products until full payment has been received
+            and successfully cleared.
           </p>
           <p>
-            This data protection declaration explains how we process personal data in a clear and
-            transparent way. Personal data means any information that relates to an identified or
-            identifiable person — for example your name, age, address, telephone number, date of
-            birth, email address, IP address, or how you use this website.
+            For example, payments made through cheque will be considered complete only after the
+            cheque has been cleared by the issuing bank.
           </p>
           <p>
-            Information that cannot reasonably be linked to you (for example anonymised data) is
-            not personal data. We process personal data — such as collecting, using, storing, or
-            sharing it — only with a lawful basis and for a clear purpose.
-          </p>
-          <p>
-            We delete stored personal data once the purpose of processing is complete and there is
-            no legitimate reason to keep it. Specific storage periods may apply for individual
-            processes. We may also retain data where needed to assert, exercise, or defend legal
-            claims, or where Indian law requires retention.
+            Similarly, card and UPI payments must be successfully processed and confirmed.
           </p>
 
-          <h2>Do you use cookies?</h2>
+          <h2 id="returns">6. Returns and Refunds</h2>
           <p>
-            Cookies are small text files stored in your browser when you visit our website. Some
-            information may also be kept in your browser&apos;s local storage. Certain site
-            features — such as cart, wishlist, and payment flows — may not work properly without
-            cookies or local storage.
+            {BRAND_NAME} offers a 7-day return policy from the date of receipt of the product.
           </p>
           <p>
-            You can control or delete cookies through your browser settings. If you block them,
-            some parts of the website may not function as expected.
+            Customers may request a return within this period for a full refund of the product
+            price. Shipping charges are excluded from the refund.
+          </p>
+          <p>
+            Please refer to our{' '}
+            <Link to="/refund-policy">Return and Refund Policy</Link> for complete details.
+          </p>
+
+          <h2 id="privacy">7. Privacy and Data Protection</h2>
+          <p>
+            We respect the privacy of our customers and are committed to protecting their personal
+            information.
+          </p>
+          <p>
+            Personal information collected through our website is processed for legitimate business
+            purposes, including order processing, payment verification, customer support and
+            delivery.
+          </p>
+          <p>
+            Please refer to our{' '}
+            <Link to="/privacy-policy">Privacy Policy</Link> for further information about how
+            personal data is collected, used and protected.
+          </p>
+
+          <h2>8. Cookies</h2>
+          <p>
+            Our website may use cookies and browser local storage to improve website functionality
+            and user experience.
+          </p>
+          <p>
+            These technologies help support features such as shopping carts, wishlists and payment
+            processes.
+          </p>
+          <p>
+            Customers can manage or disable cookies through their browser settings. However,
+            disabling cookies may affect certain website features.
+          </p>
+
+          <h2>9. Applicable Law</h2>
+          <p>
+            All products sold through {BRAND_NAME} are subject to the applicable laws of India.
+          </p>
+          <p>
+            Any disputes arising in connection with purchases or the use of our website will be
+            handled in accordance with applicable Indian laws.
+          </p>
+
+          <h2>10. Contact Information</h2>
+          <p>
+            For any questions, concerns or assistance regarding these Terms and Conditions, please
+            contact us:
+          </p>
+          <p className="about-contact">
+            <strong>Company Name:</strong> {COMPANY_NAME}<br />
+            <strong>Email:</strong>{' '}
+            <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a><br />
+            <strong>Phone:</strong>{' '}
+            <a href={COMPANY_PHONE_HREF}>{COMPANY_PHONE}</a><br />
+            <strong>Address:</strong> {COMPANY_ADDRESS}
           </p>
         </article>
       </section>

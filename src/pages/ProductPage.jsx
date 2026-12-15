@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { blessedAddOnPrice, loadProductPage } from '../api/product'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
+import { useAuth } from '../context/AuthContext'
 import BuyNowModal from '../components/BuyNowModal'
 import ShippingDetailsModal from '../components/ShippingDetailsModal'
+import AuthRequiredModal from '../components/AuthRequiredModal'
 import ShareProduct from '../components/ShareProduct'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
 import { getRudrakshaFixedPrice } from '../data/rudrakshaRegular'
@@ -47,6 +49,7 @@ export default function ProductPage() {
   const slugValue = `buy/${rest || ''}`.replace(/\/$/, '')
   const { addItem } = useCart()
   const { has: isWishlisted, toggleItem: toggleWishlist } = useWishlist()
+  const { isLoggedIn, user } = useAuth()
 
   const [state, setState] = useState({ loading: true, error: '', product: null })
   const [activeImage, setActiveImage] = useState(0)
@@ -57,6 +60,7 @@ export default function ProductPage() {
   const [bundleIds, setBundleIds] = useState([])
   const [lightbox, setLightbox] = useState(false)
   const [toast, setToast] = useState('')
+  const [authOpen, setAuthOpen] = useState(false)
   const [shippingOpen, setShippingOpen] = useState(false)
   const [buyNowOpen, setBuyNowOpen] = useState(false)
   const [shipping, setShipping] = useState(null)
@@ -143,7 +147,8 @@ export default function ProductPage() {
       + selectedBundles.reduce((sum, b) => sum + (Number(b.price) || 0), 0)
   }, [product, productBasePrice, energy, cert, selectedBundles])
 
-  const displayPrice = isPujaProduct ? pujaFixedPrice : productBasePrice
+  // Live total includes Blessed / certification / add-ons so the price updates with selection.
+  const displayPrice = isPujaProduct ? pujaFixedPrice : unitPrice
   const openBoxMeta = useMemo(() => ({
     slug: slugValue,
     mainprodtype: product?.mainprodtype,
@@ -152,7 +157,8 @@ export default function ProductPage() {
     isYantraProduct: Boolean(product?.isYantraProduct),
     openBoxEligible: isPujaProduct ? false : null,
   }), [slugValue, product, isPujaProduct])
-  const showOpenBox = showsOpenBoxDelivery(displayPrice, openBoxMeta)
+  // Open-box eligibility is based on the product base price, not energisation add-ons.
+  const showOpenBox = showsOpenBoxDelivery(productBasePrice, openBoxMeta)
 
   useEffect(() => {
     setActiveImage(0)
@@ -227,8 +233,17 @@ export default function ProductPage() {
       else showToast('Unable to buy this product')
       return
     }
+    if (!isLoggedIn) {
+      setAuthOpen(true)
+      return
+    }
     setShippingOpen(true)
   }
+
+  const onAuthSuccess = useCallback(() => {
+    setAuthOpen(false)
+    setShippingOpen(true)
+  }, [])
 
   const toggleBundle = (id) => {
     setBundleIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]))
@@ -246,8 +261,8 @@ export default function ProductPage() {
     )
   }
 
-  if (state.code === 'PUJA_REMOVED') {
-    return <Navigate to="/pujas" replace />
+  if (state.code === 'PUJA_REMOVED' || CURATED_PUJA_BY_SLUG[slugValue]) {
+    return <Navigate to="/" replace />
   }
 
   if (state.error || !product) {
@@ -529,6 +544,15 @@ export default function ProductPage() {
 
       {toast && <div className="pd-toast" role="status">{toast}</div>}
 
+      <AuthRequiredModal
+        open={authOpen}
+        title="Sign in to buy"
+        subtitle="Create an account or sign in with your mobile number before placing an order."
+        accountReturnTo={`/${slugValue}`}
+        onClose={() => setAuthOpen(false)}
+        onSuccess={onAuthSuccess}
+      />
+
       <ShippingDetailsModal
         open={shippingOpen}
         title="Shipping details"
@@ -545,7 +569,7 @@ export default function ProductPage() {
         open={buyNowOpen}
         productName={product.name}
         productAmount={unitPrice * Math.max(1, qty)}
-        initialMobile={shipping?.mobile || ''}
+        initialMobile={shipping?.mobile || user?.mobile || ''}
         shipping={shipping}
         onClose={() => setBuyNowOpen(false)}
       />

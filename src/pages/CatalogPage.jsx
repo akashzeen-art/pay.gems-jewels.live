@@ -13,7 +13,6 @@ const MAIN_CATEGORY_SLUGS = {
   gemstones: 'c/ratna-vedic-gemstones',
   yantra: 'c/yantras-and-mahayantras',
   idols: 'c/god-and-goddess-idols',
-  pujas: 'c/online-puja-services',
 }
 
 const EMPTY_SERVER_FILTERS = {
@@ -191,9 +190,9 @@ export default function CatalogPage({ prefix, slug: slugProp }) {
   const params = useParams()
   const rest = params['*'] || ''
   const slugValue = (slugProp || `${prefix}/${rest}`).replace(/\/$/, '')
-  // Old puja category pages no longer exist — only the curated /pujas list remains.
+  // Puja category pages are no longer offered on the site.
   if (isLegacyPujaCategorySlug(slugValue)) {
-    return <Navigate to="/pujas" replace />
+    return <Navigate to="/" replace />
   }
   if (REMOVED_GEMSTONE_SLUGS.has(slugValue)) {
     return <Navigate to="/p/natural-jyotish-gemstones" replace />
@@ -217,7 +216,6 @@ export function MainCategoryPage({ type }) {
     gemstones: 'Gemstones',
     yantra: 'Yantras',
     idols: 'Gods & Goddesses Idols',
-    pujas: 'Online Puja Services',
   }[type] || titleFromSlug(slugValue)
 
   return <CatalogView key={slugValue} slugValue={slugValue} fallbackTitle={fallbackTitle} />

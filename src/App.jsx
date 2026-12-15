@@ -15,7 +15,12 @@ import AccountPage from './pages/AccountPage'
 import CatalogPage, { MainCategoryPage } from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
 import ContactUs from './pages/ContactUs'
+import AboutUs from './pages/AboutUs'
 import TermsOfSale from './pages/TermsOfSale'
+import ShippingPolicy from './pages/ShippingPolicy'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import RefundPolicy from './pages/RefundPolicy'
+import CancellationPolicy from './pages/CancellationPolicy'
 
 export default function App() {
   return (
@@ -31,15 +36,21 @@ export default function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/terms-of-sale" element={<TermsOfSale />} />
-          <Route path="/privacy-policy" element={<Navigate to="/terms-of-sale" replace />} />
+          <Route path="/terms-and-conditions" element={<Navigate to="/terms-of-sale" replace />} />
+          <Route path="/shipping-policy" element={<ShippingPolicy />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
+          <Route path="/return-and-refund-policy" element={<Navigate to="/refund-policy" replace />} />
+          <Route path="/cancellation-policy" element={<CancellationPolicy />} />
 
           <Route path="/rudraksha" element={<MainCategoryPage type="rudraksha" />} />
           <Route path="/gemstones" element={<Navigate to="/p/natural-jyotish-gemstones" replace />} />
           <Route path="/yantra" element={<MainCategoryPage type="yantra" />} />
           <Route path="/idols" element={<MainCategoryPage type="idols" />} />
-          <Route path="/pujas" element={<MainCategoryPage type="pujas" />} />
+          <Route path="/pujas" element={<Navigate to="/" replace />} />
           <Route path="/consultation" element={<Navigate to="/contact-us" replace />} />
 
           <Route path="/c/*" element={<CatalogPage prefix="c" />} />
@@ -56,7 +67,7 @@ export default function App() {
           <Route path="/gemstones/:rest" element={<Navigate to="/gemstones" replace />} />
           <Route path="/yantra/:rest" element={<Navigate to="/yantra" replace />} />
           <Route path="/idols/:rest" element={<Navigate to="/idols" replace />} />
-          <Route path="/pujas/:rest" element={<Navigate to="/pujas" replace />} />
+          <Route path="/pujas/:rest" element={<Navigate to="/" replace />} />
         </Routes>
         <Footer />
         <CallFab />

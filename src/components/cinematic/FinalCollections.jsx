@@ -45,7 +45,7 @@ export default function FinalCollections() {
           Explore Our Divine Collections
         </motion.h2>
         <p className="cin-subtitle cin-final-lead">
-          Handpicked Rudraksha, natural Jyotish gemstones, sacred yantras, idols and pujas — continue into the catalogue.
+          Handpicked Rudraksha, natural Jyotish gemstones, sacred yantras and idols — continue into the catalogue.
         </p>
 
         <div className="cin-final-grid">

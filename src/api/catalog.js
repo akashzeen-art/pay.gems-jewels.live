@@ -68,7 +68,7 @@ const MAIN_TYPE = {
 }
 
 const MAIN_NAV = {
-  1: { label: 'Pujas', to: '/pujas' },
+  1: { label: 'Home', to: '/' },
   2: { label: 'Gemstones', to: '/p/natural-jyotish-gemstones' },
   3: { label: 'Rudraksha', to: '/rudraksha' },
   4: { label: 'Yantras', to: '/yantra' },
@@ -250,7 +250,7 @@ export function mapLegacyPath(rawPath = '/') {
   if (/^\/gemstones?(\/|$)/i.test(clean)) return '/p/natural-jyotish-gemstones'
   if (/^\/yantras?(\/|$)/i.test(clean)) return '/yantra'
   if (/^\/idols?(\/|$)/i.test(clean)) return '/idols'
-  if (/^\/pujas?(\/|$)/i.test(clean)) return '/pujas'
+  if (/^\/pujas?(\/|$)/i.test(clean)) return '/'
 
   if (/^\/articles(\/|$)/i.test(clean)) {
     const slug = lower.replace(/^\/articles\/?/, '')
@@ -258,7 +258,7 @@ export function mapLegacyPath(rawPath = '/') {
     if (/yantra/.test(slug)) return '/yantra'
     if (/rudraksha/.test(slug)) return '/rudraksha'
     if (/gem/.test(slug)) return '/p/natural-jyotish-gemstones'
-    if (/puja|pooja/.test(slug)) return '/pujas'
+    if (/puja|pooja/.test(slug)) return '/'
     if (/idol|murti|god|goddess|deity|shiva|vishnu|ganesh|laxmi|lakshmi|durga|kali|hanuman|krishna|rama/.test(slug)) {
       return '/idols'
     }
@@ -493,7 +493,7 @@ function mapIntro(intro, fallbackTitle) {
     if (slug.includes('gemstone') || slug.includes('jyotish') || slug.includes('ratna-vedic')) return '/p/natural-jyotish-gemstones'
     if (slug.includes('yantra')) return '/yantra'
     if (slug.includes('idol') || slug.includes('god')) return '/idols'
-    if (slug.includes('puja')) return '/pujas'
+    if (slug.includes('puja')) return '/'
     return MAIN_NAV[Number(intro.mainprodtype)]?.to
   }
 

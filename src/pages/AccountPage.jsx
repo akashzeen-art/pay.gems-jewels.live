@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
@@ -10,6 +10,9 @@ export default function AccountPage() {
   const { user, isLoggedIn, login, logout, updateProfile } = useAuth()
   const { count: cartCount } = useCart()
   const { count: wishCount } = useWishlist()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const nextPath = typeof location.state?.next === 'string' ? location.state.next : ''
 
   const [fullName, setFullName] = useState('')
   const [mobile, setMobile] = useState('')
@@ -46,6 +49,10 @@ export default function AccountPage() {
       setError(result.error || 'Could not sign in')
       return
     }
+    if (nextPath.startsWith('/')) {
+      navigate(nextPath, { replace: true })
+      return
+    }
     setNotice(result.isNew
       ? 'Account created. Your cart, wishlist and address will stay saved for this mobile.'
       : 'Welcome back. Your saved cart, wishlist and address are restored.')
@@ -80,10 +87,10 @@ export default function AccountPage() {
       <section className="account-page">
         <div className="account-shell">
           <p className="account-eyebrow">My Account</p>
-          <h1>Sign in to save your data</h1>
+          <h1>Sign in to continue</h1>
           <p className="account-lead">
-            Use your mobile number. Cart, wishlist and shipping address stay linked to this account —
-            even if you come back later.
+            Checkout requires an account. Use your mobile number — cart, wishlist and shipping
+            address stay linked, even if you come back later.
           </p>
 
           <form className="account-card" onSubmit={onLogin}>

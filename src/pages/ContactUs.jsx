@@ -22,7 +22,7 @@ export default function ContactUs() {
             </nav>
             <h1 className="rc-page-title">Contact Us</h1>
             <p className="rc-page-desc">
-              Reach Gems & Jewels for product orders, puja services, and consultation enquiries.
+              Reach Gems & Jewels for product orders and consultation enquiries.
             </p>
           </div>
         </div>

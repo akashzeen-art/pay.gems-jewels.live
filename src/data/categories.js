@@ -1,5 +1,4 @@
 /** Mega-menu data matching live rudraksha-ratna.com hover dropdowns */
-import { CURATED_PUJAS } from './curatedPujas'
 import { GEMSTONE_SECTION_IMAGES } from './gemstoneImages.js'
 
 const G = GEMSTONE_SECTION_IMAGES
@@ -196,19 +195,8 @@ export const idolsDropdown = {
   ],
 }
 
-/** Pujas: only the curated list (see curatedPujas.js), split into 3 menu columns of 7. */
-const pujaLink = (p) => ({ label: p.name, to: p.to, img: p.img })
-export const pujasDropdown = {
-  columns: [
-    { title: 'Online Puja Services', links: CURATED_PUJAS.slice(0, 7).map(pujaLink) },
-    { links: CURATED_PUJAS.slice(7, 14).map(pujaLink) },
-    { links: CURATED_PUJAS.slice(14).map(pujaLink) },
-  ],
-}
-
 export const navLinks = [
   { to: '/rudraksha', label: 'Rudraksha', dropdown: rudrakshaDropdown },
-  { to: '/pujas', label: "PUJA's", dropdown: pujasDropdown },
   { to: '/p/natural-jyotish-gemstones', label: 'Gemstones', dropdown: gemstonesDropdown },
   { to: '/idols', label: 'Idols', dropdown: idolsDropdown },
   { to: '/yantra', label: 'Yantras', dropdown: yantraDropdown },
@@ -237,7 +225,7 @@ export function getAllSubcategoryRoutes() {
 
 /** L2 cards for main category pages */
 export function getMainCategoryCards(key) {
-  const map = { rudraksha: rudrakshaDropdown, gemstones: gemstonesDropdown, yantra: yantraDropdown, idols: idolsDropdown, pujas: pujasDropdown }
+  const map = { rudraksha: rudrakshaDropdown, gemstones: gemstonesDropdown, yantra: yantraDropdown, idols: idolsDropdown }
   const dd = map[key]
   if (!dd) return []
   const cards = []

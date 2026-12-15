@@ -12,7 +12,6 @@ export const CINEMATIC_ASSETS = {
   yantraSilver: `${YANTRA_OUTER}Silver%20Sri%20Yantra%20Plaque%20on%20Red%20Velvet-3.png`,
   idol: 'https://gems.b-cdn.net/idols/01_Brass_Idols.jpg',
   idolBronze: 'https://gems.b-cdn.net/idols/02_Bronze_Idols.jpg',
-  puja: 'https://gems.b-cdn.net/pujas/06_Navagraha_Shanti_Puja.jpg',
 }
 
 export const CINEMATIC_ROUTES = {
@@ -20,7 +19,6 @@ export const CINEMATIC_ROUTES = {
   gemstones: '/p/natural-jyotish-gemstones',
   yantras: '/yantra',
   idols: '/idols',
-  pujas: '/pujas',
 }
 
 export const FINAL_COLLECTIONS = [
@@ -29,12 +27,6 @@ export const FINAL_COLLECTIONS = [
     label: 'Rudraksha',
     img: CINEMATIC_ASSETS.rudraksha,
     to: CINEMATIC_ROUTES.rudraksha,
-  },
-  {
-    key: 'pujas',
-    label: 'Pujas',
-    img: CINEMATIC_ASSETS.puja,
-    to: CINEMATIC_ROUTES.pujas,
   },
   {
     key: 'gemstones',
