@@ -105,7 +105,7 @@ export default function PrivacyPolicy() {
             However, certain information may be retained for specific periods where necessary to:
           </p>
           <ul className="legal-list">
-            <li>Comply with applicable Indian laws and regulations.</li>
+            <li>Comply with applicable under jurisdiction of Indian Law and regulations.</li>
             <li>Maintain business and transaction records.</li>
             <li>Resolve disputes.</li>
             <li>Establish, exercise or defend legal claims.</li>

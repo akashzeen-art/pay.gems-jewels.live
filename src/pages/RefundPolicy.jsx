@@ -30,7 +30,7 @@ export default function RefundPolicy() {
       <section className="legal-section">
         <article className="legal-card">
           <p>
-            At {BRAND_NAME}, customer satisfaction is important to us. We offer a 7-day return
+            At {BRAND_NAME}, customer satisfaction is important to us. We offer a 48 hours return
             policy to ensure that customers have sufficient time to review their purchased products
             after delivery.
           </p>
@@ -40,38 +40,35 @@ export default function RefundPolicy() {
 
           <h2>1. Return Period</h2>
           <p>
-            {BRAND_NAME} offers a 7-day return policy starting from the date you receive your order.
+            {BRAND_NAME} offers a return policy starting from the date you receive your order.
           </p>
           <p>
-            Customers can request a return within 7 days of receiving the product.
+            Customers can request a return within India 48 hours and Outside India 48 hours of
+            receiving the product.
           </p>
 
           <h2>2. Refund Eligibility</h2>
           <p>
             Customers are eligible for a full refund of the product price for items returned within
-            the applicable 7-day return period.
+            the applicable within India 48 hours and Outside India 48 hours of receiving the
+            product.
           </p>
           <p>
-            We offer this return facility without requiring customers to provide a specific reason
-            for returning the product.
+            <strong>Refund Processing Time:</strong> 10 Business Days
           </p>
           <p>
             Please note that shipping charges are excluded from the refund amount.
           </p>
 
-          <h2>3. Damaged Products</h2>
+          <h2>3. Open Box Delivery</h2>
           <p>
-            If you receive a damaged product or package, you must immediately raise a claim with the
-            respective delivery partner or postal service upon receipt.
-          </p>
-          <p>Delayed damage claims may not be accepted.</p>
-          <p>
-            {BRAND_NAME} will consider a replacement or refund where the damage has been promptly
-            reported and the applicable claim has been filed.
+            Certain high-value products will be non-refundable. Additionally, we will have an Open
+            Box Delivery policy in place to allow customers to inspect eligible products at the time
+            of delivery.
           </p>
           <p>
-            We will coordinate the further replacement or refund process and handle applicable
-            insurance-related matters, wherever required.
+            Delayed damage claims may not be accepted, i.e. No Refund for High Value Open Box
+            Delivery.
           </p>
 
           <h2>4. Refund Processing</h2>

@@ -59,8 +59,8 @@ export default function CancellationPolicy() {
           </p>
           <p>
             In such cases, customers may refer to our{' '}
-            <Link to="/refund-policy">Return and Refund Policy</Link>, which provides a 7-day return
-            facility from the date of receipt of the product.
+            <Link to="/refund-policy">Return and Refund Policy</Link>, which provides a 48 hours
+            return facility from the date of receipt of the product.
           </p>
 
           <h2>4. Refund for Cancelled Orders</h2>

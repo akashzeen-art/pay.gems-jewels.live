@@ -60,23 +60,15 @@ export default function ShippingPolicy() {
             used.
           </p>
 
-          <h2>3. Damaged Products or Packages</h2>
+          <h2>3. Open Box Delivery</h2>
           <p>
-            Customers are requested to inspect their packages immediately upon receipt.
+            Certain high-value products will be non-refundable. Additionally, we will have an Open
+            Box Delivery policy in place to allow customers to inspect eligible products at the time
+            of delivery.
           </p>
           <p>
-            If an item or package is received in a damaged condition, customers must immediately
-            file a damage claim with the respective delivery partner or postal service.
-          </p>
-          <p>Please note that delayed claims may not be accepted.</p>
-          <p>
-            {BRAND_NAME} will consider a replacement or refund only when the damage has been
-            reported promptly upon receipt of the package.
-          </p>
-          <p>
-            Once the claim is appropriately raised, we will coordinate the applicable replacement or
-            refund process and take care of further insurance-related procedures, wherever
-            applicable.
+            Delayed damage claims may not be accepted, i.e. No Refund for High Value Open Box
+            Delivery.
           </p>
 
           <h2>4. Lost Shipments</h2>

@@ -4,11 +4,10 @@ import {
   COMPANY_ADDRESS,
   COMPANY_EMAIL,
   COMPANY_NAME,
+  COMPANY_PHONE,
+  COMPANY_PHONE_HREF,
 } from '../data/brand'
 import '../App.css'
-
-const ABOUT_PHONE = '+91 9717571450'
-const ABOUT_PHONE_HREF = 'tel:+919717571450'
 
 export default function AboutUs() {
   return (
@@ -32,9 +31,8 @@ export default function AboutUs() {
         <article className="legal-card about-card">
           <h2>Welcome to {BRAND_NAME}</h2>
           <p>
-            {BRAND_NAME} is an online retail platform operated by{' '}
-            <strong>{COMPANY_NAME}</strong>, focused on offering gemstones, Rudraksha, Yantras, and
-            idols.
+            {BRAND_NAME} is an online retail platform operated by {COMPANY_NAME}, focused on
+            offering gemstones, Rudraksha, Yantras, and spiritual products and services.
           </p>
           <p>
             Our objective is to bring a diverse range of traditional, spiritual, and
@@ -66,7 +64,7 @@ export default function AboutUs() {
 
           <h2>Our Business Overview</h2>
           <p>
-            {BRAND_NAME} offers products across the following categories:
+            {BRAND_NAME} offers products and services across the following categories:
           </p>
           <h3>1. Rudraksha</h3>
           <p>
@@ -90,13 +88,13 @@ export default function AboutUs() {
           </p>
           <p>
             Through these categories, we aim to provide customers with a convenient platform to
-            explore and purchase products that match their interests.
+            explore and purchase products and services that match their interests.
           </p>
 
           <h2>Our Mission</h2>
           <p>
-            Our mission is to make gemstones, Rudraksha, traditional spiritual products, and related
-            services accessible through a convenient and customer-friendly online platform.
+            Our mission is to make Gemstones, Rudraksha, Yantras, and related services accessible
+            through a convenient and customer-friendly online platform.
           </p>
           <p>
             We aim to achieve this by providing clear product information, a straightforward
@@ -106,7 +104,7 @@ export default function AboutUs() {
           <h2>Our Vision</h2>
           <p>
             Our vision is to establish {BRAND_NAME} as a reliable online destination for gemstones,
-            Rudraksha, Yantras, and idols.
+            Rudraksha, Yantras, and spiritual services.
           </p>
           <p>
             We aspire to build long-term customer relationships through transparent business
@@ -140,7 +138,7 @@ export default function AboutUs() {
           <ul className="legal-list">
             <li>
               <strong>Diverse Product Categories:</strong> Explore gemstones, Rudraksha, Yantras, and
-              idols on one platform.
+              spiritual services on one platform.
             </li>
             <li>
               <strong>Convenient Online Experience:</strong> Browse offerings and place orders
@@ -183,7 +181,8 @@ export default function AboutUs() {
           <p className="about-contact">
             <strong>Website Name:</strong> {BRAND_NAME}<br />
             <strong>Registered Business Name:</strong> {COMPANY_NAME}<br />
-            <strong>Business Type:</strong> Online Retail – Gemstones, Rudraksha, Yantras, and Idols.
+            <strong>Business Type:</strong> Online Retail – Gemstones, Rudraksha, Yantras, and
+            Spiritual Products and Services.
           </p>
 
           <h2>Contact Us</h2>
@@ -196,7 +195,7 @@ export default function AboutUs() {
             <strong>Email:</strong>{' '}
             <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a><br />
             <strong>Contact Number:</strong>{' '}
-            <a href={ABOUT_PHONE_HREF}>{ABOUT_PHONE}</a><br />
+            <a href={COMPANY_PHONE_HREF}>{COMPANY_PHONE}</a><br />
             <strong>Registered Office Address:</strong> {COMPANY_ADDRESS}
           </p>
           <p>Thank you for choosing {BRAND_NAME}.</p>

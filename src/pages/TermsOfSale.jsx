@@ -118,7 +118,7 @@ export default function TermsOfSale() {
 
           <h2 id="returns">6. Returns and Refunds</h2>
           <p>
-            {BRAND_NAME} offers a 7-day return policy from the date of receipt of the product.
+            {BRAND_NAME} offers a 48 hours return policy from the date of receipt of the product.
           </p>
           <p>
             Customers may request a return within this period for a full refund of the product
@@ -161,11 +161,12 @@ export default function TermsOfSale() {
 
           <h2>9. Applicable Law</h2>
           <p>
-            All products sold through {BRAND_NAME} are subject to the applicable laws of India.
+            All products sold through {BRAND_NAME} are subject to the applicable under jurisdiction
+            of Indian Law.
           </p>
           <p>
             Any disputes arising in connection with purchases or the use of our website will be
-            handled in accordance with applicable Indian laws.
+            handled in accordance with applicable under jurisdiction of Indian Law.
           </p>
 
           <h2>10. Contact Information</h2>
