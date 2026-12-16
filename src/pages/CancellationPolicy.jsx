@@ -22,7 +22,7 @@ export default function CancellationPolicy() {
               </ol>
             </nav>
             <h1 className="rc-page-title">Cancellation Policy</h1>
-            <p className="rc-page-desc">Effective Date: 15 December 2026</p>
+            <p className="rc-page-desc">Effective Date: 15th December 2026</p>
           </div>
         </div>
       </div>

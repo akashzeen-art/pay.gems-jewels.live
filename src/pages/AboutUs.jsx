@@ -82,13 +82,21 @@ export default function AboutUs() {
             practices.
           </p>
           <h3>4. Idols</h3>
+          <h3>1. Bronze Idols</h3>
           <p>
-            We offer a selection of divine idols for traditional devotion, home temples, and
-            gifting.
+            Explore our collection of bronze God Idols, crafted with traditional appeal and timeless
+            elegance. Ideal for home temples, daily worship, and spiritual décor.
           </p>
+          <h3>2. Brass Idols</h3>
           <p>
-            Through these categories, we aim to provide customers with a convenient platform to
-            explore and purchase products and services that match their interests.
+            Discover beautifully designed brass God Idols that reflect traditional Indian
+            craftsmanship. Suitable for pooja spaces, home decor, festive occasions, and gifting.
+          </p>
+          <h3>3. Silver Idols</h3>
+          <p>
+            Our collection of silver God Idols brings together elegance and traditional
+            significance. These idols are ideal for home temples, religious ceremonies, special
+            occasions, and meaningful gifts.
           </p>
 
           <h2>Our Mission</h2>

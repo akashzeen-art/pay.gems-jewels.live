@@ -22,7 +22,7 @@ export default function ShippingPolicy() {
               </ol>
             </nav>
             <h1 className="rc-page-title">Shipping Policy</h1>
-            <p className="rc-page-desc">Effective Date: 15 December 2026</p>
+            <p className="rc-page-desc">Effective Date: 15th December 2026</p>
           </div>
         </div>
       </div>
@@ -58,6 +58,12 @@ export default function ShippingPolicy() {
           <p>
             Delivery timelines may vary depending on the destination and the delivery service being
             used.
+          </p>
+          <p>
+            <strong>Domestic Delivery Time:</strong> 3-5 days
+          </p>
+          <p>
+            <strong>International Delivery Time:</strong> 7-10 days
           </p>
 
           <h2>3. Open Box Delivery</h2>

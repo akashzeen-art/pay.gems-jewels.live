@@ -4,7 +4,7 @@ export const PRELOADER_LOGO = 'https://gems.b-cdn.net/gems_and_jewels.webp'
 export const INDIA_FLAG = 'https://gems.b-cdn.net/india.svg'
 
 export const COMPANY_NAME = 'Numero Mobile Pvt. Ltd.'
-export const COMPANY_ADDRESS = '417, 4th floor, Tower A1, SPAZE ITECH PARK, Sector 49, Gurugram, Haryana 122018'
+export const COMPANY_ADDRESS = '417, 4th Floor, Tower A, Spaze I Tech Park, Sector 49, Gurugram, Haryana, 122018'
 export const COMPANY_EMAIL = 'bd@numeromobile.com'
 export const COMPANY_PHONE = '+91 9217523567'
 export const COMPANY_PHONE_HREF = 'tel:+919217523567'
