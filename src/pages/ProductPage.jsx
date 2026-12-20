@@ -1,12 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { blessedAddOnPrice, loadProductPage } from '../api/product'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useAuth } from '../context/AuthContext'
 import BuyNowModal from '../components/BuyNowModal'
-import ShippingDetailsModal from '../components/ShippingDetailsModal'
-import AuthRequiredModal from '../components/AuthRequiredModal'
+
 import ShareProduct from '../components/ShareProduct'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
 import { getRudrakshaFixedPrice } from '../data/rudrakshaRegular'
@@ -49,7 +48,7 @@ export default function ProductPage() {
   const slugValue = `buy/${rest || ''}`.replace(/\/$/, '')
   const { addItem } = useCart()
   const { has: isWishlisted, toggleItem: toggleWishlist } = useWishlist()
-  const { isLoggedIn, user } = useAuth()
+  const { user } = useAuth()
 
   const [state, setState] = useState({ loading: true, error: '', product: null })
   const [activeImage, setActiveImage] = useState(0)
@@ -60,10 +59,7 @@ export default function ProductPage() {
   const [bundleIds, setBundleIds] = useState([])
   const [lightbox, setLightbox] = useState(false)
   const [toast, setToast] = useState('')
-  const [authOpen, setAuthOpen] = useState(false)
-  const [shippingOpen, setShippingOpen] = useState(false)
   const [buyNowOpen, setBuyNowOpen] = useState(false)
-  const [shipping, setShipping] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -233,17 +229,8 @@ export default function ProductPage() {
       else showToast('Unable to buy this product')
       return
     }
-    if (!isLoggedIn) {
-      setAuthOpen(true)
-      return
-    }
-    setShippingOpen(true)
+    setBuyNowOpen(true)
   }
-
-  const onAuthSuccess = useCallback(() => {
-    setAuthOpen(false)
-    setShippingOpen(true)
-  }, [])
 
   const toggleBundle = (id) => {
     setBundleIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]))
@@ -544,33 +531,16 @@ export default function ProductPage() {
 
       {toast && <div className="pd-toast" role="status">{toast}</div>}
 
-      <AuthRequiredModal
-        open={authOpen}
-        title="Sign in to buy"
-        subtitle="Create an account or sign in with your mobile number before placing an order."
-        accountReturnTo={`/${slugValue}`}
-        onClose={() => setAuthOpen(false)}
-        onSuccess={onAuthSuccess}
-      />
-
-      <ShippingDetailsModal
-        open={shippingOpen}
-        title="Shipping details"
-        subtitle="Pincode fills city & state automatically"
-        onClose={() => setShippingOpen(false)}
-        onContinue={(ship) => {
-          setShipping(ship)
-          setShippingOpen(false)
-          setBuyNowOpen(true)
-        }}
-      />
-
       <BuyNowModal
         open={buyNowOpen}
         productName={product.name}
-        productAmount={unitPrice * Math.max(1, qty)}
-        initialMobile={shipping?.mobile || user?.mobile || ''}
-        shipping={shipping}
+        productBasePrice={productBasePrice}
+        energyLabel={energy ? energyOptionLabel(energy, productBasePrice) : null}
+        energyPrice={energy ? energyOptionPrice(energy, productBasePrice) : 0}
+        certLabel={cert?.name || null}
+        certPrice={Number(cert?.price) || 0}
+        qty={Math.max(1, qty)}
+        initialMobile={user?.mobile || ''}
         onClose={() => setBuyNowOpen(false)}
       />
     </div>
