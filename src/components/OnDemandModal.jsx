@@ -12,50 +12,40 @@ export default function OnDemandModal({ open, productName = '', onClose }) {
   if (!open) return null
 
   return (
-    <div
-      className="bn-modal-overlay"
-      role="presentation"
-      onClick={onClose}
-    >
+    <div className="bn-modal-overlay" role="presentation" onClick={onClose}>
       <div
         className="bn-modal"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="od-modal-title"
+        aria-labelledby="od-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          className="bn-modal-close"
-          aria-label="Close"
-          onClick={onClose}
-        >
+        <button type="button" className="bn-modal-close" aria-label="Close" onClick={onClose}>
           <i className="fa-solid fa-xmark" />
         </button>
 
         <div className="bn-done">
-          <div style={{ fontSize: '2.2rem', marginBottom: '0.5rem' }}>📞</div>
-          <h2 id="od-modal-title" className="bn-modal-title" style={{ marginBottom: '0.5rem' }}>
+          <div style={{ fontSize: '2rem', textAlign: 'center' }}>📞</div>
+          <h2 id="od-title" className="bn-modal-title" style={{ textAlign: 'center' }}>
             On Demand Product
           </h2>
           {productName ? (
-            <p className="bn-modal-sub" style={{ marginBottom: '0.75rem' }}>{productName}</p>
+            <p className="bn-modal-sub" style={{ textAlign: 'center' }}>{productName}</p>
           ) : null}
-          <p className="bn-done-msg">
-            This is a premium on-demand product. Please contact our support team to place your order and we will assist you personally.
+          <p style={{ fontSize: '0.93rem', lineHeight: 1.55, textAlign: 'center', color: 'var(--rt-ink)' }}>
+            If you want to buy this product, please contact us. Our support team will assist you personally with your order.
           </p>
           <a
             className="pd-btn pd-btn-solid bn-submit"
             href={COMPANY_PHONE_HREF}
-            style={{ display: 'block', textAlign: 'center', marginTop: '1rem' }}
+            style={{ textAlign: 'center', marginTop: '4px' }}
           >
-            <i className="fa-solid fa-phone" style={{ marginRight: '0.4rem' }} />
-            Call Support — {COMPANY_PHONE}
+            <i className="fa-solid fa-phone" style={{ marginRight: '6px' }} />
+            Contact Us — {COMPANY_PHONE}
           </a>
           <button
             type="button"
             className="pd-btn pd-btn-outline bn-submit"
-            style={{ marginTop: '0.5rem' }}
             onClick={onClose}
           >
             Close

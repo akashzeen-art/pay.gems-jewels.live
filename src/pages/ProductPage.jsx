@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useAuth } from '../context/AuthContext'
 import BuyNowModal from '../components/BuyNowModal'
+import OnDemandModal from '../components/OnDemandModal'
 
 import ShareProduct from '../components/ShareProduct'
 import { CURATED_PUJA_BY_SLUG, PUJA_PRICE_OVERRIDES } from '../data/curatedPujas'
@@ -60,6 +61,7 @@ export default function ProductPage() {
   const [lightbox, setLightbox] = useState(false)
   const [toast, setToast] = useState('')
   const [buyNowOpen, setBuyNowOpen] = useState(false)
+  const [onDemandOpen, setOnDemandOpen] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -227,6 +229,10 @@ export default function ProductPage() {
     if (!canCheckout()) {
       if (variantMissing()) showToast(`Please select a ${product.variantTypeName}`)
       else showToast('Unable to buy this product')
+      return
+    }
+    if (productBasePrice > 5000) {
+      setOnDemandOpen(true)
       return
     }
     setBuyNowOpen(true)
@@ -530,6 +536,12 @@ export default function ProductPage() {
       )}
 
       {toast && <div className="pd-toast" role="status">{toast}</div>}
+
+      <OnDemandModal
+        open={onDemandOpen}
+        productName={product.name}
+        onClose={() => setOnDemandOpen(false)}
+      />
 
       <BuyNowModal
         open={buyNowOpen}
