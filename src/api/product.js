@@ -741,7 +741,11 @@ export async function loadProductPage(slugValue) {
 
   const CLEANING_RECOMMENDATION_DESC = isYantra
     ? 'Clean your Yantra gently using a soft cloth to remove dust and dirt. For metal Yantras, apply a small amount of herbal polish and gently wipe the surface using a melamine sponge, avoiding excessive pressure. Use Gangajal for ritual purification, and apply Kumkum or sandal paste as part of your daily puja. Keep the Yantra on a clean altar cloth and avoid harsh chemicals or abrasive materials to preserve its shine, sacredness, and longevity.'
-    : 'Clean your Rudraksha gently using a soft brush to remove accumulated dust and dirt. Apply a small amount of sandalwood oil to keep the beads moisturised and prevent them from drying out. Use a clean cotton cloth to wipe the beads and allow them to air-dry naturally. Avoid harsh chemicals, excessive water, and direct sunlight to maintain the natural beauty, purity, and longevity of your Rudraksha.'
+    : isIdolProduct
+      ? 'Clean your idol gently using a soft, dry cloth to remove dust. For metal idols, use a mild herbal polish and a soft cloth to restore shine. Avoid abrasive materials, harsh chemicals, or excessive water. For silver idols, use a silver-safe polish. Keep the idol on a clean altar cloth and handle with care to preserve its finish and sanctity.'
+      : (Number(d.mainprodtype || info.mainprodtype) === 2 || Boolean(gemstoneLocalImg))
+        ? 'Clean your gemstone gently using a soft, lint-free cloth to remove dust and oils. For a deeper clean, use lukewarm water with a drop of mild soap and a soft brush, then rinse thoroughly and pat dry. Avoid ultrasonic cleaners, steam cleaning, and harsh chemicals. Store your gemstone separately in a soft pouch to prevent scratches and preserve its natural lustre.'
+        : 'Clean your Rudraksha gently using a soft brush to remove accumulated dust and dirt. Apply a small amount of sandalwood oil to keep the beads moisturised and prevent them from drying out. Use a clean cotton cloth to wipe the beads and allow them to air-dry naturally. Avoid harsh chemicals, excessive water, and direct sunlight to maintain the natural beauty, purity, and longevity of your Rudraksha.'
 
   const bundles = asArray(d.bundleproduct).map(item => {
     const rawName = String(item.product_name || item.name || '')

@@ -131,10 +131,13 @@ export default function ProductPage() {
     if (fixedYantra != null) return fixedYantra
     const fixedGemstone = getGemstoneFixedPrice(slugValue)
     if (fixedGemstone != null) return fixedGemstone
-    const base = selectedVariant
+    // For auto-selected variants (Yantra/Rudraksha), product.price is already
+    // resolved from the variant in loadProductPage — use it directly.
+    // Only use selectedVariant.price when user manually picks a variant.
+    const base = (selectedVariant && !product.autoSelectVariant)
       ? Number(selectedVariant.price)
       : Number(product.price)
-    return Number.isFinite(base) ? base : 0
+    return Number.isFinite(base) && base > 0 ? base : Number(product.price) || 0
   }, [product, selectedVariant, isPujaProduct, pujaFixedPrice, slugValue])
 
   const unitPrice = useMemo(() => {
