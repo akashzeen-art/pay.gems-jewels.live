@@ -7,6 +7,7 @@ import {
   initiateCSPaymentRedirect,
   CS_SERVICE_PACK,
 } from '../api/paymentPortal'
+import { lookupPincode } from '../api/pincodeLookup'
 
 const LS_KEY = 'gj-buyer-details'
 
@@ -45,7 +46,9 @@ export default function BuyNowModal({
   const [form, setForm] = useState(EMPTY)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [pinStatus, setPinStatus] = useState('') // '' | 'looking' | 'ok' | 'fail'
   const portalRef = useRef(null)
+  const pinTimerRef = useRef(null)
 
   const safeBase   = useMemo(() => Math.max(0, Number(productBasePrice) || 0), [productBasePrice])
   const safeEnergy = useMemo(() => Math.max(0, Number(energyPrice) || 0), [energyPrice])
@@ -57,18 +60,44 @@ export default function BuyNowModal({
   useEffect(() => {
     if (!open) return undefined
     const saved = loadSaved()
-    setForm({
+    const merged = {
       ...EMPTY,
       ...saved,
       mobile: normalizeMobile(saved.mobile || initialMobile),
-    })
+    }
+    setForm(merged)
     setError('')
     setLoading(false)
+    setPinStatus(merged.city && merged.state ? 'ok' : '')
     portalRef.current = null
     setStep('form')
     return undefined
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
+
+  // Auto-lookup pincode when 6 digits entered
+  useEffect(() => {
+    if (step !== 'form') return undefined
+    const pin = form.pincode
+    if (!/^\d{6}$/.test(pin)) {
+      if (pin.length < 6) setPinStatus('')
+      return undefined
+    }
+    clearTimeout(pinTimerRef.current)
+    setPinStatus('looking')
+    pinTimerRef.current = setTimeout(async () => {
+      try {
+        const place = await lookupPincode(pin)
+        setForm(f => ({ ...f, city: place.city, state: place.state }))
+        setPinStatus('ok')
+        setError('')
+      } catch {
+        setForm(f => ({ ...f, city: '', state: '' }))
+        setPinStatus('fail')
+      }
+    }, 350)
+    return () => clearTimeout(pinTimerRef.current)
+  }, [form.pincode, step])
 
   // subStatus + portal check
   useEffect(() => {
@@ -114,9 +143,10 @@ export default function BuyNowModal({
     if (form.name.trim().length < 2)        { setError('Enter your full name'); return }
     if (!isValidMobile(form.mobile))         { setError('Enter a valid 10-digit mobile number'); return }
     if (form.address.trim().length < 5)      { setError('Enter your address'); return }
+    if (!/^\d{6}$/.test(form.pincode))       { setError('Enter a valid 6-digit pincode'); return }
+    if (pinStatus === 'looking')             { setError('Please wait, looking up pincode…'); return }
     if (form.city.trim().length < 2)         { setError('Enter your city'); return }
     if (form.state.trim().length < 2)        { setError('Enter your state'); return }
-    if (!/^\d{6}$/.test(form.pincode))       { setError('Enter a valid 6-digit pincode'); return }
     setError('')
     saveBuyer({ name: form.name.trim(), mobile: form.mobile, email: form.email.trim(), address: form.address.trim(), city: form.city.trim(), state: form.state.trim(), pincode: form.pincode })
     setStep('checking')
@@ -254,6 +284,9 @@ export default function BuyNowModal({
                 onChange={(e) => { set('pincode', normalizePincode(e.target.value)); if (error) setError('') }}
                 disabled={loading}
               />
+              {pinStatus === 'looking' && <span className="bn-hint">Finding city &amp; state…</span>}
+              {pinStatus === 'ok' && form.city && <span className="bn-hint bn-hint--ok">✓ {form.city}, {form.state}</span>}
+              {pinStatus === 'fail' && <span className="bn-hint" style={{ color: 'var(--rt-red)' }}>Pincode not found — enter city &amp; state manually</span>}
             </label>
 
             <div className="bn-field-row">
@@ -268,6 +301,7 @@ export default function BuyNowModal({
                   value={form.city}
                   onChange={(e) => { set('city', e.target.value); if (error) setError('') }}
                   disabled={loading}
+                  readOnly={pinStatus === 'ok'}
                 />
               </label>
               <label className="bn-field" htmlFor="bn-state">
@@ -281,6 +315,7 @@ export default function BuyNowModal({
                   value={form.state}
                   onChange={(e) => { set('state', e.target.value); if (error) setError('') }}
                   disabled={loading}
+                  readOnly={pinStatus === 'ok'}
                 />
               </label>
             </div>
