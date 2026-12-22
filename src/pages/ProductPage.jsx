@@ -223,6 +223,10 @@ export default function ProductPage() {
       else showToast('Unable to add this product')
       return false
     }
+    if (productBasePrice > 5000) {
+      setOnDemandOpen(true)
+      return false
+    }
     addItem(buildCartItem())
     showToast('Added to cart')
     return true

@@ -1,17 +1,15 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   energyAddOnForChoice,
   energyOptionLabelForChoice,
   useCart,
 } from '../context/CartContext'
-import { useAuth } from '../context/AuthContext'
 import { getProductThumb } from '../data/productThumb'
 import { OPEN_BOX_DELIVERY_TEXT, showsOpenBoxDelivery } from '../data/openBoxDelivery'
 import { CURATED_PUJA_BY_SLUG } from '../data/curatedPujas'
-import ShippingDetailsModal from '../components/ShippingDetailsModal'
 import BuyNowModal from '../components/BuyNowModal'
-import AuthRequiredModal from '../components/AuthRequiredModal'
+import OnDemandModal from '../components/OnDemandModal'
 import CheckoutPolicyLinks from '../components/CheckoutPolicyLinks'
 import ShareProduct from '../components/ShareProduct'
 import { onBrandLogoFallback } from '../data/brand'
@@ -43,51 +41,25 @@ export default function CartPage() {
     count,
     subtotal,
   } = useCart()
-  const { isLoggedIn, user } = useAuth()
-  const [authOpen, setAuthOpen] = useState(false)
-  const [shippingOpen, setShippingOpen] = useState(false)
+
   const [payOpen, setPayOpen] = useState(false)
-  const [shipping, setShipping] = useState(null)
-  const [savedOrderAmount, setSavedOrderAmount] = useState(0)
-  const [savedOrderLabel, setSavedOrderLabel] = useState('')
-  const [clearAfterClose, setClearAfterClose] = useState(false)
-
-  const startCheckout = useCallback(() => {
-    if (!(subtotal > 0)) return
-    if (!isLoggedIn) {
-      setAuthOpen(true)
-      return
-    }
-    setShippingOpen(true)
-  }, [isLoggedIn, subtotal])
-
-  const onAuthSuccess = useCallback(() => {
-    setAuthOpen(false)
-    if (subtotal > 0) setShippingOpen(true)
-  }, [subtotal])
+  const [onDemandOpen, setOnDemandOpen] = useState(false)
 
   const orderLabel = items.length === 1
     ? items[0].name
-    : items.length > 1
-      ? `Cart order (${items.length} items)`
-      : (savedOrderLabel || 'Your order')
+    : `Cart order (${items.length} items)`
 
-  // Keep amount/label for thank-you after cart is marked to clear.
-  const payAmount = payOpen && clearAfterClose
-    ? (savedOrderAmount || subtotal)
-    : subtotal
+  const startCheckout = () => {
+    if (!(subtotal > 0)) return
+    if (subtotal > 5000) {
+      setOnDemandOpen(true)
+      return
+    }
+    setPayOpen(true)
+  }
 
   const closePayModal = () => {
     setPayOpen(false)
-    if (clearAfterClose) {
-      clearCart()
-      setClearAfterClose(false)
-      setSavedOrderAmount(0)
-      setSavedOrderLabel('')
-      setShipping(null)
-    } else {
-      setShipping(null)
-    }
   }
 
   if (!items.length && !payOpen) {
@@ -247,18 +219,13 @@ export default function CartPage() {
                       Subtotal: ₹{subtotal.toLocaleString('en-IN')}
                     </p>
                   ) : null}
-                  <p className="pd-cart-summary-note">
-                    {isLoggedIn
-                      ? 'Enter shipping details to place your order'
-                      : 'Sign in to your account to proceed with checkout'}
-                  </p>
                   <button
                     type="button"
                     className={`pd-btn pd-btn-solid${!(subtotal > 0) ? ' is-disabled' : ''}`}
                     disabled={!(subtotal > 0)}
                     onClick={startCheckout}
                   >
-                    {isLoggedIn ? 'Proceed to Checkout' : 'Sign in to Checkout'}
+                    Proceed to Checkout
                   </button>
                   <CheckoutPolicyLinks className="pd-cart-policy" />
                   <Link to="/" className="pd-link-btn">Continue Shopping</Link>
@@ -269,39 +236,26 @@ export default function CartPage() {
         })}
       </div>
 
-      <AuthRequiredModal
-        open={authOpen}
-        title="Sign in to checkout"
-        subtitle="Create an account or sign in with your mobile number before placing an order."
-        accountReturnTo="/cart"
-        onClose={() => setAuthOpen(false)}
-        onSuccess={onAuthSuccess}
-      />
-
-      <ShippingDetailsModal
-        open={shippingOpen}
-        title="Shipping details"
-        subtitle="Pincode fills city & state automatically"
-        onClose={() => setShippingOpen(false)}
-        onContinue={(ship) => {
-          setShipping(ship)
-          setShippingOpen(false)
-          setPayOpen(true)
-        }}
+      <OnDemandModal
+        open={onDemandOpen}
+        productName={orderLabel}
+        onClose={() => setOnDemandOpen(false)}
       />
 
       <BuyNowModal
         open={payOpen}
         productName={orderLabel}
-        productAmount={payAmount}
-        initialMobile={shipping?.mobile || user?.mobile || ''}
-        shipping={shipping}
+        productBasePrice={subtotal}
+        energyLabel={null}
+        energyPrice={0}
+        certLabel={null}
+        certPrice={0}
+        qty={1}
+        initialMobile=""
         onClose={closePayModal}
-        onComplete={(order) => {
-          // Local order thank-you: keep modal open, clear cart on Done/close.
-          setSavedOrderAmount(Number(order?.amount) || subtotal)
-          setSavedOrderLabel(orderLabel)
-          setClearAfterClose(true)
+        onComplete={() => {
+          clearCart()
+          closePayModal()
         }}
       />
     </section>
